@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f7f5f0;
+  --color-paper-light: #faf9f6;
+  --color-ink: #1a1a1a;
+  --color-accent: #e3120b;
+  --color-accent-dark: #b90e09;
+  --color-muted: #6f6d68;
+  --color-line: #d8d4cc;
+  --color-line-dark: #b8b3aa;
+  --color-sage: #52665b;
+  --color-sage-light: #e7ebe5;
+  --color-amber-light: #f3e9d2;
+  --font-sans: var(--font-ibm-plex), Arial, sans-serif;
+  --font-serif: var(--font-editorial-serif), Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  background: #f7f5f0;
+  color: #1a1a1a;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #f7f5f0;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: linear-gradient(rgba(26, 26, 26, 0.018) 1px, transparent 1px), #f7f5f0;
+  background-size: 100% 32px;
+  color: #1a1a1a;
+  font-family: var(--font-ibm-plex), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #e3120b;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #e3120b;
+  color: #faf9f6;
+}
+
+.editorial-title {
+  font-family: var(--font-editorial-serif), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.hairline {
+  border-color: #d8d4cc;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.paper-card {
+  border: 1px solid #d8d4cc;
+  background: rgba(250, 249, 246, 0.88);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Editorial drop cap for the foreword; degrades to normal text when unsupported. */
+.dropcap::first-letter {
+  font-family: var(--font-editorial-serif), Georgia, serif;
+  font-size: 3.1em;
+  float: left;
+  line-height: 0.85;
+  padding-right: 0.08em;
+  padding-top: 0.05em;
+  color: #e3120b;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.dialog-backdrop::backdrop {
+  background: rgba(26, 26, 26, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
